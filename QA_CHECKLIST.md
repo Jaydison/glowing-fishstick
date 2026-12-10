@@ -91,3 +91,50 @@ Test at 320, 375, 768, 1024, and 1440 CSS pixels in Chrome, Firefox, and Microso
 - Select QA sign in and confirm the sign-in page renders immediately.
 - Use the browser Back and Forward buttons between Home, QA sign in and provider matching.
 - Confirm the URL hash and visible page remain synchronized after every navigation action.
+
+### Attendance presentation regression
+- Sign in as a tutor and open Attendance; confirm Generate Attendance QR appears on each assigned session.
+- Open check-in and open the generated check-in URL in a second tab in the same browser profile.
+- Enter the enrolled learner's attendance ID and the displayed session code; confirm a pending check-in is created.
+- Return to the tutor tab and confirm the learner shows pending verification; choose Present or Late and confirm it is verified.
+- Submit the same learner's check-in again; confirm duplicate submission is rejected.
+- Close check-in and confirm the public check-in form is unavailable after refreshing the second tab.
+- Test an invalid learner ID and an invalid session code.
+- Check the attendance layout at 320px and 375px widths.
+- Cross-device QR scanning is NOT supported in this IndexedDB-only build.
+
+### Session management regression
+- Add an extra session within assigned tutor availability, including outside the classroom's regular day.
+- Reject end time before start time, unavailable date, out-of-availability time and overlapping tutor session.
+- Reschedule an existing scheduled session and confirm its new time and guardian notification.
+- Cancel a scheduled session, verify check-in closes and guardian notification and simulated email are created.
+- Generate recurring sessions using the classroom day; verify 1–12 occurrence limit and no partial writes on conflict.
+- Confirm a tutor cannot manage a different organisation's classroom or another tutor's assigned classroom.
+- Confirm completed/cancelled sessions cannot be rescheduled.
+
+### Phase 3 placement regression
+- Submit a provider-scoped classroom request and approve it once; verify exactly one active enrolment.
+- Attempt approval when full, closed, wrong-organisation or when tutor inactive; verify rejection.
+- Try enrolling one learner in overlapping classrooms; verify conflict protection.
+- Check automatic approval against capacity and duplicate enrolments.
+- Cancel a pending request and withdraw an approved placement; confirm capacity is released.
+- Search with no eligible options and submit an unmatched request; verify no classroom is created.
+- Verify guardian access and tenant-specific administrator approval permissions.
+
+### Phase 4 membership regression
+- Invite an existing QA tutor email and accept from My invitations after switching to that account in the same browser profile.
+- Confirm a second active organisation membership and use the workspace selector; no records from the other organisation should appear.
+- Submit an organisation-code request and approve/reject it from the target organisation administrator account.
+- Confirm accepting an invitation activates an organisation-scoped tutor profile.
+- Attempt tutor removal with assigned classrooms; verify every classroom requires an active replacement tutor.
+- Verify removal preserves the tutor's membership in other organisations and retains their account.
+- Verify non-administrators cannot approve membership requests or remove tutors.
+
+### Phase 5 feedback regression
+- Guardian opens My feedback and sees only their learner profiles with completed sessions and verified Present/Late attendance.
+- Pending, Absent, Excused or unverified attendance must not permit submission.
+- Submit scores (1–5), attend-again preference and optional comments for an eligible session.
+- Confirm only one feedback record exists per learner/session and editing updates it rather than duplicating it.
+- Edit within 24 hours; verify a record older than 24 hours is read-only.
+- Organisation administrator sees the learner source; tutor sees anonymous feedback without learner names.
+- Confirm no feedback from other organisations is displayed and no public tutor rankings are generated.

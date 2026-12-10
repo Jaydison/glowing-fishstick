@@ -41,3 +41,25 @@ New testers can create a browser-local QA account and submit an organisation app
 ## QR generation in QA
 
 TutorBit uses the public QR Server image endpoint for QA QR images. An internet connection is required to display and download provider and attendance QR codes. During AWS migration, replace this helper with a bundled QR generator or a server-generated image if third-party QR processing is not acceptable.
+
+### Attendance check-in (presentation build)
+
+The Attendance page now shows an explicit **Generate Attendance QR** button for each assigned session. The tutor must open check-in, display the QR and provide the session code. An enrolled learner opens the check-in link, enters their permanent learner attendance ID and the session code, and submits a pending check-in. The tutor then verifies Present, Late, Absent or Excused. Duplicate submissions are rejected. Learner IDs appear on the guardian's learner cards and, for QA demonstrations, on the tutor attendance list.
+
+**Important limitation:** This static GitHub Pages build uses browser-local IndexedDB. Scanning the QR with a different phone or browser will not access the tutor's records. For a connected end-to-end demonstration, open the QR URL in another tab of the **same browser profile**. Real cross-device QR attendance requires a shared backend. The QR image service also requires internet access. Attendance IDs and session codes are QA identifiers, not secure authentication.
+
+### Phase 2: Session management
+
+Authorised organisation administrators and assigned tutors can create additional sessions, reschedule scheduled sessions, cancel sessions, and generate 1 to 12 recurring sessions. The schedule checks tutor weekly availability, unavailable dates, time ranges, and overlapping tutor sessions. Recurring generation validates all dates before saving any. Session creation, rescheduling, and cancellation create browser-local guardian notifications and simulated mailbox messages for enrolled learners. The current QA build does not deliver messages to other devices or browser profiles.
+
+### Phase 3: Matching and placement
+
+Provider-scoped placement now rechecks classroom status, assigned tutor, subject, mode, capacity, duplicate enrolments and overlapping learner classroom schedules before approval. Guardians can cancel pending requests or withdraw approved classroom placements. Automatic-approval classrooms use the same checks. When there are no recommendations, a guardian can submit an unmatched request for administrator review; the system does not create a classroom. Pending and historical decisions remain separate. This is a QA-only browser-local workflow, not secure production authorisation.
+
+### Phase 4: Tutor membership
+
+A QA account can have separate tutor memberships in multiple organisations. The sidebar provides a workspace selector when more than one active organisation membership exists. Organisation administrators can review organisation-code join requests, approve or reject them, and invite an existing QA account by email. The invited account accepts or declines from **My invitations** within the same browser profile. Approval or acceptance creates or activates an organisation-specific tutor profile. Removing a tutor requires reassignment of every affected classroom first; other organisation memberships remain intact. The development mailbox is simulated. Invitations to accounts not already present in the local QA browser are deliberately blocked, because cross-browser email invitations cannot be completed without shared persistence.
+
+### Phase 5: Private feedback
+
+Guardians can open **My feedback** to submit one structured feedback record per learner and completed session after the learner's attendance has been verified as Present or Late. Feedback includes three 1–5 criteria, willingness to attend again, and optional comments. A submitted record can be edited for 24 hours from its original submission timestamp; afterwards it is read-only. Organisation administrators see the learner identity and feedback for their current organisation. Tutors see only feedback assigned to their current organisation-specific tutor profile, without learner identities. Submission and editing generate simulated administrator notifications. Existing seeded feedback is retained. This QA build is not a secure substitute for server-side access control.
