@@ -138,3 +138,23 @@ Test at 320, 375, 768, 1024, and 1440 CSS pixels in Chrome, Firefox, and Microso
 - Edit within 24 hours; verify a record older than 24 hours is read-only.
 - Organisation administrator sees the learner source; tutor sees anonymous feedback without learner names.
 - Confirm no feedback from other organisations is displayed and no public tutor rankings are generated.
+
+### Phase 6 reports regression
+- Organisation Administrator sees all four operational reports; tutor sees only assigned-classroom reports.
+- Test date range, classroom and tutor filters; reject invalid date ranges and out-of-scope IDs.
+- Matching report includes submitted, pending, approved, rejected and placement-rate metrics.
+- Capacity report shows current enrolments, available seats and utilisation; date filters do not reconstruct historical capacity.
+- Attendance report shows Present, Late, Absent, Excused and verified attendance rate.
+- Tutor activity report counts assigned classrooms, scheduled sessions and completed sessions without quality ratings.
+- Export filtered reports as CSV and PDF; verify both files open and contain the expected scoped records.
+- Switch organisation workspaces and confirm no records leak into another provider's reports.
+
+### Phase 7 notification and polish regression
+- Trigger session, placement and feedback events and check the correct recipient's unread count.
+- Mark one notification as read, then mark all as read; refresh and confirm persistence.
+- Click Open on a notification and verify navigation to the relevant page and authorised workspace.
+- Switch organisation workspaces and ensure unrelated notifications do not appear.
+- Confirm temporary action toast still appears after supported actions.
+- Verify the notification bell and cards at 320px, 375px, 768px and desktop widths.
+- Switch English/Bahasa Melayu and inspect new notifications, reports, attendance and feedback screens for untranslated strings.
+- Verify deep-link recovery, browser Back and Forward, and provider matching navigation without refresh.
