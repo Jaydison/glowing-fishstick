@@ -23,3 +23,8 @@
 @media(max-width:620px){.notification-item{align-items:flex-start;flex-direction:column}.notification-item .row{width:100%}.notification-item .btn{flex:1 1 120px}}
 /* Corrective build, aligned with the existing TutorBit design system */
 .dialog textarea,.field textarea{min-height:110px;resize:vertical;line-height:1.5}.card fieldset{border:1px solid var(--line);border-radius:10px;padding:12px}.card fieldset label{display:inline-flex;align-items:center;gap:8px;margin-right:20px}.card fieldset input{width:auto}
+
+/* v0.8.2 classroom deletion confirmation */
+.deletion-impact{padding:14px;border:1px solid var(--line);border-radius:12px;margin:16px 0}.deletion-impact h3{margin:0 0 10px}.deletion-impact ul{padding:0;margin:0;list-style:none}.deletion-impact li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-top:1px solid var(--line)}
+
+.followup-note{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;padding:14px;border:1px solid var(--line);border-radius:10px}

@@ -169,3 +169,103 @@ Test at 320, 375, 768, 1024, and 1440 CSS pixels in Chrome, Firefox, and Microso
 - Verify tutor availability blocks cannot overlap; add and remove unavailable dates.
 - Configure Automatic approval for a classroom and verify its saved policy.
 - Check How It Works scrolling, registration modal closing, matching request history and QR download manually.
+
+### v0.8.5 regression
+- Guardian submits a pending request: it appears only in Pending requests.
+- Administrator approves or rejects: after guardian refresh, the request appears only in Request history.
+- Guardian cancels a pending request or withdraws an approved placement: status moves into history.
+- Another organisation's requests must not appear, even if the guardian has a separate membership there.
+
+### v0.8.6 availability regression
+- Add or edit a block that covers an existing session: save succeeds.
+- Shrink/move the only block covering an existing session: save is rejected with session date/time.
+- Delete the only block covering an existing session: deletion is blocked.
+- Delete a redundant block while another block covers the session: deletion succeeds.
+- Cancel the conflicting session and retry the change: change succeeds.
+
+### v0.8.7 onboarding regression
+- Newly approved organisation: confirm only milestones backed by existing data are marked complete.
+- Click Open for incomplete profile, tutor, classroom, session and matching steps; verify correct navigation.
+- Create the required records and return to Dashboard; milestones update.
+- Delete/close the last relevant record; the corresponding milestone must no longer be complete.
+
+### v0.8.9 application regression
+- Platform Administrator rejects a pending application; confirm organisation and membership status are rejected.
+- Sign in as the rejected applicant in the same browser profile; confirm Rejected status on dashboard and notification.
+- Approve an independent tutor; confirm organisation, membership and tutor profile all become active.
+- Non-platform users cannot approve/reject applications; decisions cannot be applied twice.
+
+### v0.9.0 code-request regression
+- Admin views Members and reads the organisation code; there is no Simulate code request button.
+- Existing QA tutor signs in in the same browser profile, enters that code under Join organisation, sees Pending.
+- Admin switches to the target organisation, sees request and approves; tutor sees Active and organisation-specific profile.
+- Repeat with rejection; tutor sees Rejected and can resubmit.
+- Unknown code, duplicate pending request and cross-organisation administration are rejected.
+
+### v0.9.2 branch regression
+- Add two branches under Organisation Settings; verify both appear when creating a classroom.
+- Create a Physical classroom at each branch and confirm its stored/displayed branch.
+- Edit the classroom branch and confirm persistence after refresh.
+- Reject a branch not configured in the current organisation; Online mode stores Online.
+
+### v0.9.3 matching input regression
+- Add a new classroom day and branch, reopen provider-specific matching, and confirm both appear.
+- Change organisation learning modes and verify matching mode options update.
+- Verify another organisation's days and branches are not included.
+- Earliest acceptable start date is no longer prefilled with an obsolete date.
+
+### v0.9.4 unmatched request regression
+- Submit an unmatched request as guardian; confirm administrator sees Mark contacted in Pending.
+- Click Mark contacted, cancel the dialog, and confirm the request stays Pending.
+- Submit a nonempty follow-up note; confirm request moves to History with status Contacted and guardian notification.
+- Verify repeat submission and cross-organisation attempts are rejected.
+
+### v0.9.5 follow-up history regression
+- Mark an unmatched request contacted with a note.
+- In History, click View follow-up and confirm note and timestamp are displayed.
+- Confirm no View follow-up button appears for requests without notes.
+- Confirm only the current organisation administrator can view the note.
+
+### v0.9.6 poster regression
+- From Organisation Administrator dashboard, open Printable poster and verify the URL matches Copy Matching Link.
+- Confirm QR image loads before clicking Print poster; scan it to verify the correct organisation.
+- Simulate image service failure and confirm warning appears.
+- Check printed page does not include the Print poster button.
+
+### v0.9.7 classroom isolation regression
+- Organisation Administrator can edit and close/reopen classrooms in their current organisation.
+- Tutor and guardian cannot submit classroom creation/edit actions.
+- Attempt editing or toggling a classroom ID belonging to another organisation: no record changes.
+- Switch organisation workspaces and confirm classroom actions affect only the selected organisation.
+
+### v0.9.8 registration regression
+- Open each registration type and close with Cancel/X; reopening starts with a fresh form.
+- Close with Escape and confirm form is removed.
+- Submit invalid verification code and duplicate email; dialog stays open with feedback.
+- Submit valid organisation and independent tutor applications; after save, dialog closes and confirmation appears.
+- Sign in as applicant in the same browser profile and verify pending status.
+
+### v0.9.9 matching-link onboarding regression
+- Open the organisation's valid provider-specific link in the same browser profile.
+- Return to Organisation Administrator dashboard: matching-link onboarding step is complete.
+- Refresh and confirm the completion persists.
+- Open a nonexistent provider slug: no unrelated organisation's milestone changes.
+
+### v1.0.0 QR regression
+- Disable internet access after loading the site and verify matching QR preview remains visible.
+- Download provider QR as PNG; verify it saves directly and decodes to the correct #provider-match/slug URL.
+- Generate session attendance QR; verify it encodes the session-specific check-in URL.
+- Open printable poster and verify its QR is visible without an external QR endpoint.
+- Test long provider URLs and non-ASCII organisation slugs.
+
+### v1.0.1 attendance QR regression
+- Open a session Attendance QR dialog as its tutor; download and verify the file is an actual PNG.
+- Decode the PNG and confirm it opens the correct #checkin/session-id route.
+- Try a different organisation or unassigned tutor; download must be denied.
+- Confirm QR preview, Open/Close check-in and attendance verification remain usable.
+
+### v1.0.2 check-in permissions regression
+- Assigned tutor and current organisation administrator can open and close scheduled session check-in.
+- Unassigned tutor, guardian and other-organisation user cannot toggle check-in.
+- Cancelled/completed session check-in cannot be opened.
+- Existing attendance QR generation and learner pending check-in still work.

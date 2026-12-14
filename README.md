@@ -74,3 +74,70 @@ The signed-in workspace now displays a notification bell with unread count, a no
 
 ### Corrective build
 This build adds an Organisation Settings sidebar route and form, tutor code-request page, application rejection status synchronisation, multiline internal review notes, classroom approval policy, matching selectors sourced from provider classrooms and tutor expertise, unavailable-date controls and overlap validation, and guardian enrolment summaries. The QA banner was removed for presentation appearance only. This remains an IndexedDB-based QA application with simulated authentication and no shared backend. Browser-level verification is still required. Known gaps: custom classroom deletion modal, reliable cross-origin QR download, full matching-ranking calibration, full pending/history separation, and registration-modal root-cause verification.
+
+### v0.8.1 Registration dialog correction
+After a successful organisation or independent tutor application, TutorBit now waits for IndexedDB save, closes and clears the dialog, then renders the updated page. Invalid fields still keep the form open. Browser verification is required.
+
+### v0.8.2 Classroom deletion confirmation
+Classroom deletion now uses a TutorBit-styled confirmation showing related sessions, enrolments, matching requests, attendance and feedback record counts. Confirmed deletion removes these related browser-local records in the current organisation. Closing a classroom is recommended when records must be retained. Browser interaction testing is outstanding.
+
+### v0.8.3 QR download correction
+The matching QR Download button now attempts a Blob download rather than navigating to the external image URL. Browser cross-origin restrictions may prevent the external QR endpoint from being fetched; the UI then explains that the displayed image must be saved manually. A guaranteed offline download requires a bundled client-side QR encoder.
+
+### v0.8.4 Matching recommendation labels
+
+Recommendation labels now come directly from the matching algorithm, rather than being overwritten by the display component. A Best Match requires a score of at least 90 and no important differences; Good Match requires at least 70 and at most two differences; remaining eligible options are Possible Alternatives. Options sort by score, then preferred type and title. Scores remain internal and are not shown to learners. A deterministic Node test verified that an exact match is Best Match, an option with multiple differences is Possible Alternative, and another organisation's classroom is excluded. Full browser testing is outstanding.
+
+### v0.8.5 Guardian request separation
+The guardian My Requests page now shows pending requests and request history in distinct sections. It displays readable selected classroom/tutor names, filters to learners owned by the guardian in the current organisation, and retains cancellation/withdrawal actions. The administrator page already had separate pending/history sections. Browser QA is still outstanding.
+
+### v0.8.6 Tutor availability schedule protection
+Adding/editing/deleting a tutor's weekly availability blocks now checks that all non-cancelled scheduled or completed sessions assigned to that tutor remain covered by at least one weekly block. Changes that would strand a session are rejected with the affected date and time; reschedule first. This uses existing session records in the current IndexedDB profile. Browser regression testing remains outstanding.
+
+### v0.8.7 Onboarding checklist
+The organisation dashboard now shows ten onboarding milestones tied to existing organisation, tutor, expertise, availability, classroom, session and request records. Incomplete steps have Open buttons linking to relevant existing pages. A milestone is not marked complete merely because a placeholder UI exists. Browser navigation testing remains outstanding.
+
+### v0.8.8 How It Works navigation
+The How It Works link now uses a dedicated #how history entry and scrolls to the landing-page section. Browser Back/Forward and direct #how navigation restore the section instead of losing the location after a render. Browser interaction testing remains outstanding.
+
+### v0.8.9 Application decision synchronisation
+Platform application decisions now validate administrator access and pending application status, then synchronise application, organisation, applicant membership and independent-tutor profile statuses. The applicant receives a browser-local notification. Rejected applicants see Rejected rather than Pending when signing in to the same browser profile. Browser interaction verification remains outstanding.
+
+### v0.9.0 Tutor-initiated organisation code requests
+Removed the administrator's artificial "Simulate code request" button and its form/handler. Organisation administrators see the organisation code on Members and can share it with an existing QA tutor. Tutors use Join organisation to submit their own membership request in the same browser profile, and see pending, approved or rejected status. A rejected tutor can resubmit for review. Administrators use the existing Approve/Reject actions. No cross-browser sharing is available without a shared backend.
+
+### v0.9.1 Workspace entry permissions
+The organisation matching-link/QR workspace-entry card now appears only to the current organisation's active administrator. Guardians see learner enrolments instead; tutors and other roles do not receive administrator sharing controls. Browser verification remains outstanding.
+
+### v0.9.2 Classroom branch selection
+Classroom creation/editing now includes an explicit branch/location selector populated from the current organisation's saved branches. Physical classrooms must use a configured branch; online classrooms retain the Online location. The previous implicit tutor.branch assignment was removed. Browser interaction testing remains outstanding.
+
+### v0.9.3 Provider matching input options
+The provider-specific matching form now populates preferred days from current provider classrooms and tutor availability, learning modes from the provider's configured modes, and branches from provider settings, classrooms and tutor profiles. Removed the hard-coded Ayer Keroh/Saturday choices and stale November 2026 default start date. Subject, level and topic selectors remain dynamic. Browser verification is outstanding.
+
+### v0.9.4 Unmatched request follow-up
+An Organisation Administrator must now enter a follow-up note before marking an unmatched request Contacted. The note, actor and timestamp are saved in the browser-local request; the request moves from Pending to History and the guardian receives a simulated notification. Repeat actions and other-organisation requests are blocked. Browser interaction verification remains outstanding.
+
+### v0.9.5 Unmatched follow-up history detail
+Administrators can now open a saved follow-up note from the matching-request History table using View follow-up. The dialog displays the recorded note and timestamp, restricted to the current organisation. Browser interaction testing remains outstanding.
+
+### v0.9.6 Printable matching poster
+The printable provider poster now displays the real provider-specific matching URL rather than a decorative /o/slug/match path. It uses the actual QR endpoint and offers a Print poster button after the page opens, allowing time for the QR image to load. Failed QR loading displays a warning. The image endpoint still requires internet access; browser testing remains outstanding.
+
+### v0.9.7 Classroom edit permission and organisation isolation
+Classroom create/edit/close/reopen actions now require an active administrator membership in the current organisation. Both the click handlers and form submit handler check that the classroom belongs to the current organisation. An ID from another organisation is rejected without changing its data. This is a browser-local QA safeguard, not server-side security.
+
+### v0.9.8 Registration dialog lifecycle
+The modal Close button and Escape key now clear the previous form contents, and successful registration closes and clears the dialog after IndexedDB save, renders the landing page and displays a success toast. Invalid forms remain open. This is a source-level correction; browser interaction testing is still required.
+
+### v0.9.9 Matching-link onboarding persistence
+Opening a valid provider-specific matching page now persists the matchingOpened onboarding milestone to IndexedDB once. The previous implementation only mutated in-memory state, so the milestone could disappear after refresh. Invalid provider links do not complete the step. Browser interaction testing remains outstanding.
+
+### v1.0.0 Local QR generation and PNG downloads
+Provider matching QR previews, attendance QR previews and printable posters now use a bundled local MIT-licensed QR encoder rather than an external QR image endpoint. The provider Download QR button generates a 600px PNG using Canvas without CORS or internet. All generated QR images encode the exact current provider/session URL. The encoder is bundled in assets/js/qr.js. This is a code-level change; browser scan testing is still required.
+
+### v1.0.1 Attendance QR PNG download
+The Attendance QR dialog now uses a real Download QR button to create a PNG locally using the bundled QR encoder. The previous link downloaded SVG content under a misleading .png filename. Downloads are restricted to the current organisation's administrator or the assigned active tutor. Browser verification remains outstanding.
+
+### v1.0.2 Attendance check-in permissions
+Open/Close check-in now checks that the session and classroom belong to the current organisation, and that the signed-in user is the current organisation administrator or assigned active tutor. Cancelled and completed sessions cannot be reopened for check-in. This is a browser-local safeguard, not production authentication. Browser interaction verification remains outstanding.

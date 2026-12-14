@@ -11,7 +11,7 @@ export function recommend(state,orgId,p){
   score+=10;reasons.push(c.mode+' mode');
   if(c.arrangement===p.arrangement){score+=10;reasons.push('Preferred arrangement')}else diff.push('Different arrangement');
   if(c.branch===p.branch){score+=5;reasons.push('Preferred branch')}else diff.push('Different branch');
-  out.push({type:'classroom',id:c.id,title:c.title,score,label:score>=85?'Best Match':score>=70?'Good Match':'Possible Alternative',reasons,differences:diff,capacity:cap(c,state.enrolments),approval:c.approval});
+  out.push({type:'classroom',id:c.id,title:c.title,score,label:'Possible Alternative',reasons,differences:diff,capacity:cap(c,state.enrolments),approval:c.approval});
  });
  if(p.arrangement!=='Group') state.tutors.filter(t=>t.orgId===orgId&&t.status==='active'&&t.modes.includes(p.mode)).forEach(t=>{
   const exp=state.expertise.find(e=>e.tutorId===t.id&&e.subject===p.subject); if(!exp)return;
@@ -21,7 +21,14 @@ export function recommend(state,orgId,p){
   if(exp.topic===p.topic){score+=15;reasons.push('Topic matches')}else diff.push('Different topic');
   if(inBand(av.start,p.timeBand)){score+=10;reasons.push('Preferred time band')}else diff.push('Different time band');
   if(t.branch===p.branch||p.mode==='Online'){score+=5;reasons.push('Location compatible')}else diff.push('Different branch');
-  out.push({type:'tutor',id:t.id,title:state.users.find(u=>u.id===t.userId)?.name||'Tutor',score,label:score>=85?'Best Match':score>=70?'Good Match':'Possible Alternative',reasons,differences:diff,capacity:1,approval:'Administrator approval'});
+  out.push({type:'tutor',id:t.id,title:state.users.find(u=>u.id===t.userId)?.name||'Tutor',score,label:'Possible Alternative',reasons,differences:diff,capacity:1,approval:'Administrator approval'});
  });
- return out.sort((a,b)=>{const pref=p.arrangement==='Group'?'classroom':p.arrangement==='One-to-one'?'tutor':'';return (b.type===pref)-(a.type===pref)||b.score-a.score});
+ const pref=p.arrangement==='Group'?'classroom':p.arrangement==='One-to-one'?'tutor':null;
+ out.sort((a,b)=>b.score-a.score||(pref?Number(b.type===pref)-Number(a.type===pref):0)||a.title.localeCompare(b.title));
+ // Only a near-complete preference match earns Best Match. Never label
+ // a recommendation with important differences as a perfect match.
+ for(const r of out){
+   r.label=r.score>=90&&r.differences.length===0?'Best Match':r.score>=70&&r.differences.length<=2?'Good Match':'Possible Alternative';
+ }
+ return out;
 }
