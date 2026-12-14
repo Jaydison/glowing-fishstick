@@ -159,16 +159,13 @@ Test at 320, 375, 768, 1024, and 1440 CSS pixels in Chrome, Firefox, and Microso
 - Switch English/Bahasa Melayu and inspect new notifications, reports, attendance and feedback screens for untranslated strings.
 - Verify deep-link recovery, browser Back and Forward, and provider matching navigation without refresh.
 
-### Presentation readiness rechecks (sections 1-10)
-- How It Works scrolls to the intended landing-page section.
-- Registration succeeds, closes the dialog and shows a confirmation.
-- Reject an organisation and verify both applicant dashboard and organisation status change to rejected.
-- Save an internal review note using the styled multiline form.
-- Update organisation profile, branches and modes; confirm the changes persist.
-- Submit a tutor code request and approve/reject it as organisation administrator.
-- Reject overlapping weekly tutor availability and create an unavailable date.
-- Confirm matching choices reflect newly created classrooms and expertise.
-- Choose Automatic approval on a classroom and test a matching request.
-- Mark an unmatched request contacted and verify it moves to history.
-- Confirm guardian dashboard shows current learner classroom enrolments.
-- Test QR download; external QR service may block automatic download.
+### Corrective build regression checks
+- Organisation Administrator: sidebar Organisation Settings opens, saves and persists description, contact, branches and modes.
+- Tutor: Join organisation form submits an active provider code; administrator can approve the pending request.
+- Platform Administrator: reject an application, then sign in as the applicant and verify rejected status.
+- Platform Administrator: edit and save multiline internal notes.
+- Guardian: verify current classroom enrolments appear in the dashboard.
+- Create a new classroom subject/topic/level and confirm it appears in provider matching.
+- Verify tutor availability blocks cannot overlap; add and remove unavailable dates.
+- Configure Automatic approval for a classroom and verify its saved policy.
+- Check How It Works scrolling, registration modal closing, matching request history and QR download manually.
