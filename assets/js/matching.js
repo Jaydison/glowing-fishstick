@@ -3,7 +3,7 @@ const cap=(c,en)=>c.capacity-en.filter(x=>x.classroomId===c.id&&x.status==='acti
 export function recommend(state,orgId,p){
  const out=[];
  state.classrooms.filter(c=>c.orgId===orgId&&c.status==='open'&&c.subject===p.subject&&cap(c,state.enrolments)>0&&c.mode===p.mode).forEach(c=>{
-  const tutor=state.tutors.find(t=>t.id===c.tutorId&&t.status==='active'); if(!tutor)return;
+  const tutor=state.tutors.find(t=>t.id===c.tutorId&&t.orgId===orgId&&t.status==='active'); if(!tutor)return;const expertise=state.expertise.some(e=>e.tutorId===tutor.id&&e.subject===c.subject&&e.level===c.level);const availability=state.availability.some(a=>a.tutorId===tutor.id&&a.day===c.day&&a.start<=c.start&&a.end>=c.end);if(!expertise||!availability)return;
   let score=25,reasons=['Correct subject','Registration open','Capacity available'],diff=[];
   if(c.level===p.level){score+=20;reasons.push('Level matches')}else diff.push('Different level');
   if(c.topic===p.topic){score+=15;reasons.push('Topic matches')}else diff.push('Different topic');

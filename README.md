@@ -141,3 +141,9 @@ The Attendance QR dialog now uses a real Download QR button to create a PNG loca
 
 ### v1.0.2 Attendance check-in permissions
 Open/Close check-in now checks that the session and classroom belong to the current organisation, and that the signed-in user is the current organisation administrator or assigned active tutor. Cancelled and completed sessions cannot be reopened for check-in. This is a browser-local safeguard, not production authentication. Browser interaction verification remains outstanding.
+
+### v1.0.3 Browser defect triage
+This version addresses several navigation/notification display and attendance refresh defects from the browser report. See BUG_REGISTRY.md for the complete outstanding list. Simulated sign-in is retained across refresh using sessionStorage, but this is not production authentication. No browser end-to-end verification has been completed.
+
+### v1.1.0 Coordinated browser-defect correction candidate
+This release is based on the user's uploaded v1.0.3 source, not reconstructed earlier builds. Changes address route/workspace separation, learner-scoped requests, tutor expertise entry, mode/branch restrictions, membership reapplication reuse, classroom matching eligibility, registration defaults, organisation contact phone, attendance cross-tab refresh and stale check-in validation, a printable in-app poster, expanded Bahasa Melayu dictionary, and responsive navigation. See BUG_REGISTRY.md for exact status. **Source checks are not browser verification.** The QA build remains browser-local IndexedDB with simulated sign-in.
