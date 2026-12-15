@@ -300,3 +300,8 @@ Test at 320, 375, 768, 1024, and 1440 CSS pixels in Chrome, Firefox, and Microso
 - 3.19: Recommendation reasons and differences show natural Malay, no mixed-language mode/supported phrases or English seat counts.
 - 3.21: Attendance shows translated enrolment counts, pending verification and ID label.
 - Repeat landing and registration checks at 320px and 390px.
+
+### v1.1.4 focused Malay regression
+- In Malay, an existing Saturday classroom schedule displays Sabtu; switch back to English and confirm Saturday.
+- Matching recommendation displays Kelas, available-place count and Automatik for automatic approval; switch to English and confirm classroom / Automatic.
+- Classroom schedule editing and matching approval logic still work with unchanged stored values.

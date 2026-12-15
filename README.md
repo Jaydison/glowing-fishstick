@@ -161,3 +161,6 @@ Based on the user's 60-checkpoint v1.1.1 browser report (48 PASS, 12 FAIL), this
 
 ### v1.1.3 Focused Bahasa Melayu corrections
 Added explicit translations for landing-page delivery heading, accessibility skip link, registration document guidance and declarations, matching recommendation reasons and differences, classroom weekday display, attendance enrolment counters and attendance ID labels. Dynamic recommendation and attendance labels are localised before rendering to avoid mixed-language fragments. The source remains GitHub Pages-compatible. Browser verification at 320px and 390px is still required.
+
+### v1.1.4 Malay display labels
+Existing classroom schedule weekdays are translated at render time, and recommendation type/approval labels display Kelas and Automatik in Malay. Underlying stored values remain English for matching and approval logic. Source checks passed; browser verification pending.
