@@ -269,3 +269,34 @@ Test at 320, 375, 768, 1024, and 1440 CSS pixels in Chrome, Firefox, and Microso
 - Unassigned tutor, guardian and other-organisation user cannot toggle check-in.
 - Cancelled/completed session check-in cannot be opened.
 - Existing attendance QR generation and learner pending check-in still work.
+
+### v1.1.0 coordinated regression
+- Reproduce every defect in BUG_REGISTRY.md, marking PASS/FAIL only after actual browser interaction.
+- Use two tabs in the same browser profile for attendance: submit, verify immediate tutor update, close check-in, submit from stale tab and expect rejection.
+- Switch between two provider workspaces; browser Back must not switch admin workspace to Platform or show old recommendations.
+- Confirm guardian selection filters My Requests and cancellation buttons to only that learner.
+- Check physical-only provider cannot create online classroom or choose Online matching branch.
+- Test independent tutor registration defaults, phone update, tutor expertise, onboarding and membership reapplication.
+- Open in-app printable poster, print preview, and verify QR/link.
+- Check mobile navigation and horizontal overflow at 320px and 390px; check Bahasa Melayu forms/settings/actions.
+
+### v1.1.1 targeted regression
+- Guardian opens another provider's matching link, signs in and selects a classroom with available seats; the resulting request belongs to the new provider and the correct learner profile.
+- Verify Present status displays as Verified: Present, and Malay mode displays Disahkan: Hadir.
+- Test Malay landing, registration organisation types, weekdays, modes, settings, matching, attendance and validation messages.
+- At 320px and 390px, trigger an invalid registration toast then tap Cancel; the modal must close without intercepted clicks.
+
+
+### v1.1.2 focused Malay regression
+- In Malay mode, retest 3.1, 3.2, 3.3, 3.6, 3.7, 3.8, 3.13, 3.16, 3.18, 3.19, 3.20 and 3.21 from the user's latest report.
+- Ensure weekday option values still save English canonical day names and provider modes remain Physical/Online internally.
+- Switch back to English and verify registration, matching and attendance remain functional.
+
+### v1.1.3 focused regression
+- 3.1: Landing section 4 heading displays 4. Urus pelaksanaan.
+- 3.2: Skip link displays Langkau ke kandungan in Malay, and Skip to content in English.
+- 3.7-3.8: Registration file warning and both consent declarations are translated.
+- 3.13: Existing classroom schedule weekdays display Isnin through Ahad in Malay without changing stored values.
+- 3.19: Recommendation reasons and differences show natural Malay, no mixed-language mode/supported phrases or English seat counts.
+- 3.21: Attendance shows translated enrolment counts, pending verification and ID label.
+- Repeat landing and registration checks at 320px and 390px.

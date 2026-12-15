@@ -158,3 +158,6 @@ Browser end-to-end verification remains outstanding.
 
 ### v1.1.2 Malay localisation follow-up
 Based on the user's 60-checkpoint v1.1.1 browser report (48 PASS, 12 FAIL), this update expands Bahasa Melayu coverage for landing How It Works headings, skip link, footer, registration block labels and guidance, matching navigation and recommendation details, provider modes, learner check-in instructions and attendance status descriptions. No workflow logic was intentionally changed. Browser verification is required.
+
+### v1.1.3 Focused Bahasa Melayu corrections
+Added explicit translations for landing-page delivery heading, accessibility skip link, registration document guidance and declarations, matching recommendation reasons and differences, classroom weekday display, attendance enrolment counters and attendance ID labels. Dynamic recommendation and attendance labels are localised before rendering to avoid mixed-language fragments. The source remains GitHub Pages-compatible. Browser verification at 320px and 390px is still required.
