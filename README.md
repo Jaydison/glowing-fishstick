@@ -148,7 +148,9 @@ This version addresses several navigation/notification display and attendance re
 ### v1.1.0 Coordinated browser-defect correction candidate
 This release is based on the user's uploaded v1.0.3 source, not reconstructed earlier builds. Changes address route/workspace separation, learner-scoped requests, tutor expertise entry, mode/branch restrictions, membership reapplication reuse, classroom matching eligibility, registration defaults, organisation contact phone, attendance cross-tab refresh and stale check-in validation, a printable in-app poster, expanded Bahasa Melayu dictionary, and responsive navigation. See BUG_REGISTRY.md for exact status. **Source checks are not browser verification.** The QA build remains browser-local IndexedDB with simulated sign-in.
 
-### v1.1.1 Regression follow-up
-- Classroom recommendations now require assigned tutor expertise to match the classroom topic as well as subject and level. Weekly availability remains required.
-- The matching search restores the exact submitted form criteria after rendering recommendations, including mode and earliest acceptable start date.
-- Translation observer now includes modal dialogs. Additional Bahasa Melayu entries cover public headings and independent tutor registration labels/actions. Full translation coverage remains a browser verification item.
+### v1.1.1 Targeted browser findings
+- 10.7: Provider-specific placement uses the recommendation provider ID, not the guardian's previous workspace; an existing guardian can create a provider-scoped learner profile and membership when intentionally requesting placement through another provider's link. The request then appears in that provider's workspace.
+- 13.13: Attendance verified statuses use capitalised display labels.
+- 16.1–16.9: Expanded Bahasa Melayu dictionary, translated modal contents and validation toasts, and added weekday, mode, attendance and organisation-setting translations. Complete coverage requires browser verification.
+- 17.8: Toast notifications no longer intercept clicks on registration form controls at mobile widths.
+Browser end-to-end verification remains outstanding.
