@@ -1,7 +1,29 @@
-# TutorBit v1.1.0 defect status
+# TutorBit defect registry
+
+## v1.1.5 local regression — 15 December 2026
+
+The local candidate passed the 80 checks in sections 12–17 against a copy of existing v1.1.4 browser data. Chromium covered the connected workflows. Firefox also covered interface, responsive layout, form and reset checks. Edge and the deployed build were not tested in this run.
+
+| ID | Status | Verification |
+| --- | --- | --- |
+| 16.2 | Fixed | Compared the badge and page count with the guardian's unread records for each workspace. |
+| 16.5 | Fixed | Marked all records read in ABC, refreshed and verified that Daniel's unread records remained. |
+| 16.6 | Fixed | Checked a cancelled session, placement for a different learner, feedback navigation, and older alerts without IDs. |
+| 16.8 | Fixed | Checked one new notification for automatic approval and a separate alert for manual approval. |
+| 16.10 | Fixed | Switched workspaces with the same guardian and checked both lists. |
+| 17.5 | Fixed in tested screens | Reviewed Malay session controls, report columns and counts, attendance, feedback and notifications. |
+| 17.6 | Fixed in tested forms | Checked Malay registration, session date and recurrence fields, unavailable-date errors and invalid verification codes. |
+| Session navigation | Fixed | Administrator created and rescheduled from Sessions. Combined administrator and tutor saw one Sessions link. |
+| Recurring classroom choices | Fixed | Tutor saw assigned open classrooms only. Another tutor's control classroom was absent. |
+
+Regression coverage included a real QR decode, pending attendance in a second tab, rejection of a retained form after closure, a previously expired feedback record, and filtered CSV and PDF contents. Layout checks used 320, 375, 390, 768, 1024 and 1440 CSS pixels. Reset ran on a separate copy.
+
+This remains a browser-local QA application. Device-to-device sync, production authentication and concurrent write protection are outside this release. User-supplied names and comments are not part of the translation checks.
+
+## Historical v1.1.0 defect status
 Baseline: user's uploaded v1.0.3 source. Status "Changed / needs browser test" means code changed, not verified.
 
-## Changed, browser verification required
+### Changed, browser verification required at v1.1.0
 - 1.4 Independent tutor organisation type defaults to Independent tutor.
 - 3.3 Organisation Settings now edits contact phone.
 - 3.9 Tutor expertise form added for active tutors and organisation admins; onboarding opens Members for admin management.
@@ -24,7 +46,7 @@ Baseline: user's uploaded v1.0.3 source. Status "Changed / needs browser test" m
 - 11.2 Prepared QA login now saves session identity, selected learner set for guardian.
 - Combined-role sidebar tutor profile label clarified.
 
-## Unresolved or limited
+### Limitations recorded at v1.1.0
 - No browser automation engine was available in the execution environment. Real end-to-end browser tests at 320px/390px, Chrome/Firefox/Edge are still required.
 - Full Bahasa Melayu coverage, accessibility and all role/tenant regression tests remain unverified.
 - Cross-device attendance cannot work in the IndexedDB-only build; cross-tab same-profile only.

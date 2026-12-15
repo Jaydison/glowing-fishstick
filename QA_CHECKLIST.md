@@ -305,3 +305,12 @@ Test at 320, 375, 768, 1024, and 1440 CSS pixels in Chrome, Firefox, and Microso
 - In Malay, an existing Saturday classroom schedule displays Sabtu; switch back to English and confirm Saturday.
 - Matching recommendation displays Kelas, available-place count and Automatik for automatic approval; switch to English and confirm classroom / Automatic.
 - Classroom schedule editing and matching approval logic still work with unchanged stored values.
+
+### v1.1.5 focused regression
+
+1. Give one guardian memberships in two organisations and generate at least one unread session alert in each. Record the counts before opening either list.
+2. Open a session alert. Verify the session date, classroom and status. Mark all read in that workspace and refresh. Switch organisations and verify the second count and list are unchanged.
+3. Use different learners for automatic and manual placements. Confirm each approval generates one alert. Select another learner and open the original alert. Verify the selected learner and request after refresh.
+4. Check an existing profile with pre-upgrade alerts. Confirm older session messages remain readable and ambiguous learner names require selection.
+5. Confirm an administrator sees Sessions once and can schedule from it. Give two tutors separate classrooms and compare the single and recurring session selectors.
+6. In Malay, check session dates and errors, report filters and status values, feedback fields, attendance and notification messages. Switch back to English and check stored values and filters.

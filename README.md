@@ -164,3 +164,11 @@ Added explicit translations for landing-page delivery heading, accessibility ski
 
 ### v1.1.4 Malay display labels
 Existing classroom schedule weekdays are translated at render time, and recommendation type/approval labels display Kelas and Automatik in Malay. Underlying stored values remain English for matching and approval logic. Source checks passed; browser verification pending.
+
+### v1.1.5 Workspace notifications and operational screens
+
+- The bell, notification list and read controls now use the same recipient and workspace filter. Both automatic and manual placement approvals notify the guardian.
+- Opening a placement selects the correct learner and focuses the request. Session alerts open a read-only update with the original message and current session details for enrolled families.
+- Organisation administrators can open Sessions from the sidebar. Both session forms list only open classrooms the current user may manage.
+- Bahasa Melayu now covers the reported operations screens, forms, alerts and validation messages. Stored status codes and form values stay unchanged.
+- Existing IndexedDB data needs no reset. Legacy session alerts retain the original message. Older placement alerts without a learner ID use an unambiguous name within the guardian's current workspace. If there is no unique match, the guardian chooses a learner.
