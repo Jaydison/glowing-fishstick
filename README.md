@@ -154,3 +154,7 @@ This release is based on the user's uploaded v1.0.3 source, not reconstructed ea
 - 16.1–16.9: Expanded Bahasa Melayu dictionary, translated modal contents and validation toasts, and added weekday, mode, attendance and organisation-setting translations. Complete coverage requires browser verification.
 - 17.8: Toast notifications no longer intercept clicks on registration form controls at mobile widths.
 Browser end-to-end verification remains outstanding.
+
+
+### v1.1.2 Malay localisation follow-up
+Based on the user's 60-checkpoint v1.1.1 browser report (48 PASS, 12 FAIL), this update expands Bahasa Melayu coverage for landing How It Works headings, skip link, footer, registration block labels and guidance, matching navigation and recommendation details, provider modes, learner check-in instructions and attendance status descriptions. No workflow logic was intentionally changed. Browser verification is required.
