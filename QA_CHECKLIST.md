@@ -314,3 +314,9 @@ Test at 320, 375, 768, 1024, and 1440 CSS pixels in Chrome, Firefox, and Microso
 4. Check an existing profile with pre-upgrade alerts. Confirm older session messages remain readable and ambiguous learner names require selection.
 5. Confirm an administrator sees Sessions once and can schedule from it. Give two tutors separate classrooms and compare the single and recurring session selectors.
 6. In Malay, check session dates and errors, report filters and status values, feedback fields, attendance and notification messages. Switch back to English and check stored values and filters.
+
+
+### v1.1.7 focused retest
+- Notifications > switch organisation: stay on Notifications and #notifications, display only new workspace notifications.
+- Malay Sessions > Reschedule: title Jadualkan semula sesi, blank required date says Sila isi medan ini, corrected form saves.
+- Malay placement notification: correct learner and translated My Requests description, headings and actions.

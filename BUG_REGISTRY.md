@@ -59,3 +59,9 @@ Baseline: user's uploaded v1.0.3 source. Status "Changed / needs browser test" m
 User reports 48 PASS, 12 FAIL out of 60 checkpoints on v1.1.1. Functional regression PASS, Malay localisation FAIL.
 Failed: 3.1 How It Works headings; 3.2 Skip to content; 3.3 footer; 3.6 availability block labels; 3.7 registration instructions/documents; 3.8 consent declarations; 3.13 classroom schedule weekdays; 3.16 matching back Home; 3.18 provider modes; 3.19 matching reasons/differences; 3.20 learner check-in instructions; 3.21 attendance statuses and counts.
 v1.1.2 adds localisation keys and dynamic text handling for these areas. Browser verification outstanding. Previously passing functional checks should remain unchanged.
+
+
+### v1.1.7: Three retest failures (code changed, not browser verified)
+- BUG-01 Notifications workspace switch remains on notifications and updates URL.
+- BUG-02 Reschedule title and required-field Malay validation.
+- BUG-03 My Requests descriptions, pending/history headings and cancel/withdraw actions translated.

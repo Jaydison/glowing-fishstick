@@ -172,3 +172,7 @@ Existing classroom schedule weekdays are translated at render time, and recommen
 - Organisation administrators can open Sessions from the sidebar. Both session forms list only open classrooms the current user may manage.
 - Bahasa Melayu now covers the reported operations screens, forms, alerts and validation messages. Stored status codes and form values stay unchanged.
 - Existing IndexedDB data needs no reset. Legacy session alerts retain the original message. Older placement alerts without a learner ID use an unambiguous name within the guardian's current workspace. If there is no unique match, the guardian chooses a learner.
+
+
+### v1.1.7 Retest corrections
+Workspace switching from Notifications now keeps the Notifications view and synchronises #notifications. Reschedule title is explicitly localised, and required-field validation has a Malay custom message. Placement request headings/actions are rendered in Malay directly. Browser QA is still required.
