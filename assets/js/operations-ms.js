@@ -1,5 +1,6 @@
 // UI strings only. Stored statuses, form values and notification records stay unchanged.
 const labels = {
+  'Learning need':'Keperluan pembelajaran', 'Earliest start':'Tarikh mula paling awal',
   'Reschedule session':'Jadualkan semula sesi', 'Pending placement requests and completed decisions are shown separately.':'Permohonan penempatan yang menunggu dan keputusan selesai dipaparkan secara berasingan.', 'Pending requests':'Permohonan menunggu', 'Request history':'Sejarah permohonan', 'Cancel request':'Batalkan permohonan', 'Withdraw placement':'Tarik balik penempatan', 'Please fill out this field.':'Sila isi medan ini.',
 
   'Mode:':'Mod:', 'Static GitHub Pages QA':'QA statik GitHub Pages',
