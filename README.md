@@ -176,3 +176,15 @@ Existing classroom schedule weekdays are translated at render time, and recommen
 
 ### v1.1.7 Retest corrections
 Workspace switching from Notifications now keeps the Notifications view and synchronises #notifications. Reschedule title is explicitly localised, and required-field validation has a Malay custom message. Placement request headings/actions are rendered in Malay directly. Browser QA is still required.
+
+#### v1.1.8 Public guardian registration and learner self-service candidate
+- Browser-local guardian and independent learner registration with provider choice, duplicate-email check, and login using existing QA password storage.
+- Guardian-managed learner profiles, independent learner profile editing, matching requests, sessions, attendance and notifications.
+- No AWS integration. Not secure authentication: passwords are stored in IndexedDB as QA values; use dummy credentials only.
+- Browser interaction and full regression testing remain outstanding.
+
+#### v1.1.9 Guest participation candidate
+- Tutor or administrator can enable guest registration on a scheduled session, share a session-specific link, and see registered guests separately from enrolled learners.
+- Guests register with dummy name and email, subject to remaining classroom capacity, then check in using registered email and session code when check-in is open. Tutor/admin verifies guest attendance.
+- No account creation or recurring enrolment for guests. Guest records remain browser-local; real cross-device guest registration/check-in needs AWS backend.
+- Source checks only. Browser QA and role/tenant regression tests outstanding.
