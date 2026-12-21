@@ -107,11 +107,17 @@ const labels = {
   'present':'Hadir','late':'Lewat','absent':'Tidak hadir','excused':'Dikecualikan','pending':'Menunggu',
   'eligible':'Layak','submitted':'Dihantar','contacted':'Dihubungi','active':'Aktif',
   'Need':'Keperluan','Selected option':'Pilihan dibuat','No records.':'Tiada rekod.',
-  'Access restricted':'Akses terhad','Not authorised.':'Tidak dibenarkan.'
+  'Access restricted':'Akses terhad','Not authorised.':'Tidak dibenarkan.',
+  'Register as Guardian':'Daftar sebagai Penjaga','Register as Learner':'Daftar sebagai Pelajar',
+  'Guardian dashboard':'Papan pemuka penjaga','Learner dashboard':'Papan pemuka pelajar','Active placements':'Penempatan aktif',
+  'Learner profiles':'Profil pelajar','My requests':'Permohonan saya','Find classes':'Cari kelas','Upcoming sessions':'Sesi akan datang',
+  'Pending requests':'Permohonan belum selesai','Tutor profile':'Profil tutor','Build:':'Binaan:'
 };
 
 export function operationsMs(text) {
   if (Object.hasOwn(labels,text)) return labels[text];
+  let w = text.match(/^Your (learning|learners) at (.+)$/);
+  if (w) return (w[1]==='learning'?'Pembelajaran anda di ':'Pelajar anda di ')+w[2];
   let m = text.match(/^(\d+) unread$/);
   if (m) return m[1]+' belum dibaca';
   m = text.match(/^(.+): session (scheduled|rescheduled|cancelled) (\(.+\)\.)$/);

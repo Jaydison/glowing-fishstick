@@ -188,3 +188,13 @@ Workspace switching from Notifications now keeps the Notifications view and sync
 - Guests register with dummy name and email, subject to remaining classroom capacity, then check in using registered email and session code when check-in is open. Tutor/admin verifies guest attendance.
 - No account creation or recurring enrolment for guests. Guest records remain browser-local; real cross-device guest registration/check-in needs AWS backend.
 - Source checks only. Browser QA and role/tenant regression tests outstanding.
+
+#### v1.1.10 v1.1.9 QA retest corrections
+- 19.14: Members, Classrooms, Applications, Organisations and Tutor profile now deny direct-route access to unauthorised roles. Classroom creation and organisation suspension handlers also check roles.
+- Only active or suspended organisations offer Suspend/Reactivate; pending applications do not.
+- Guardians get their own dashboard. The organisation onboarding workflow is shown only to organisation administrators.
+- When you are signed in, the public header shows Dashboard instead of Sign In.
+- Matching: branch options follow the learning mode (physical branches or Online), and the form keeps your selections after a search.
+- Reports refresh as soon as you change the report type. New notification and feedback timestamps display as `YYYY-MM-DD HH:MM`.
+- Fixed the sidebar Sign out contrast, the onboarding card layout and the dialog title/close row. Dialog Save/Cancel buttons stay visible (sticky).
+- Added Malay labels for the guardian and learner registration buttons and dashboards, a visible build label (footer and QA tools) and an inline favicon (no /favicon.ico 404).

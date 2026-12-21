@@ -36,3 +36,14 @@ html,body{max-width:100%;overflow-x:clip}.hero,.hero-card,.topbar-inner,.main,.c
 
 /* Notification toasts must never intercept form buttons on narrow screens. */
 .toast{pointer-events:none!important;max-width:calc(100vw - 24px);text-align:center;overflow-wrap:anywhere}
+
+/* v1.1.10 QA fixes */
+.sidebar .btn.secondary{background:transparent;color:var(--nav-ink);border-color:var(--nav-muted)}
+.sidebar .btn.secondary:hover{background:var(--nav-on)}
+.workflow-step{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;column-gap:10px;row-gap:8px;flex-wrap:nowrap}
+.workflow-step>.btn{grid-column:1/-1;justify-self:start}
+.dialog>.split:first-child{flex-wrap:nowrap;align-items:flex-start}
+.dialog>.split:first-child h2{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.dialog>.split:first-child>.nav-btn{flex:0 0 auto}
+.dialog form.stack>.row:last-child{position:sticky;bottom:-24px;z-index:1;background:var(--surface);padding:12px 0;border-top:1px solid var(--line)}
+.build-version{margin-top:4px}

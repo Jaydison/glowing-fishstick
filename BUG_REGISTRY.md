@@ -65,3 +65,7 @@ v1.1.2 adds localisation keys and dynamic text handling for these areas. Browser
 - BUG-01 Notifications workspace switch remains on notifications and updates URL.
 - BUG-02 Reschedule title and required-field Malay validation.
 - BUG-03 My Requests descriptions, pending/history headings and cancel/withdraw actions translated.
+
+### v1.1.10: v1.1.9 QA report (64/65) corrections
+- 19.14 FAIL fixed: role guards on #members, #classrooms, #applications, #organisations and #tutor-profile, plus the add-classroom and toggle-org handlers.
+- Rough edges: Sign out contrast; pending organisations showed Suspend; guardian dashboard showed onboarding; public header showed Sign In while signed in; physical branch missing from matching; matching form reset after search; untranslated Register as Guardian/Learner; favicon 404; workflow card layout; raw ISO timestamps; report type needed Apply filters; dialog close button wrapping and Save/Cancel clipping; no visible build version.

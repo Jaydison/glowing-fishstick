@@ -320,3 +320,20 @@ Test at 320, 375, 768, 1024, and 1440 CSS pixels in Chrome, Firefox, and Microso
 - Notifications > switch organisation: stay on Notifications and #notifications, display only new workspace notifications.
 - Malay Sessions > Reschedule: title Jadualkan semula sesi, blank required date says Sila isi medan ini, corrected form saves.
 - Malay placement notification: correct learner and translated My Requests description, headings and actions.
+
+#### v1.1.8 focused checks
+- Public guardian registers, logs out and logs back in; creates two learners and edits one.
+- Independent learner registers, edits profile, searches provider classes and submits a placement request.
+- Guardian and learner can see only their own sessions, attendance, placement and notifications.
+- Duplicate email and mismatched password rejected; provider context retained after registration.
+- Existing admin, tutor, guardian, QR, feedback, reports and Malay workflows remain functional.
+- Repeat in Chromium/Firefox and at 320px/390px. Do not reset existing IndexedDB.
+
+#### v1.1.9 guest participation focused regression
+- Tutor enables guest participation on scheduled session and copies session-specific link.
+- Register a guest in same browser profile, reject duplicate email and full capacity.
+- Open check-in, submit guest email plus correct code, reject wrong code and duplicate.
+- Tutor verifies Present/Late/Absent/Excused, guest appears separately from enrolled learners.
+- Closed/cancelled sessions reject guest check-in; unrelated tutors cannot toggle guest access.
+- Existing attendance, capacity, placements, feedback, reports and localisation remain unchanged.
+- Test mobile 320px/390px and same-profile second tab; no cross-device sync.
